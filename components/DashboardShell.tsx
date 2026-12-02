@@ -83,7 +83,7 @@ export default function DashboardShell({
             <div
                 ref={sidebarRef}
                 id={sidebarId}
-                className={`flex flex-col ${
+                className={`flex flex-col overflow-y-auto overscroll-contain bg-white ${
                     isOpen ? "visible translate-x-0" : "invisible -translate-x-full"
                 } fixed inset-y-0 left-0 z-50 w-64 transform transition-transform duration-300 md:visible md:relative md:translate-x-0`}
             >
