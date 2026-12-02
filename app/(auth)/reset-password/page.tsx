@@ -110,7 +110,7 @@ export default function ResetPasswordPage() {
     }
 
     return (
-        <div className="seasonal-card rounded-lg bg-white p-8 shadow-md">
+        <div className="rounded-lg bg-white p-8 shadow-md">
             <h1 className="mb-6 text-2xl font-bold text-center text-black">{t("auth.setNewPassword")}</h1>
 
             {error && (

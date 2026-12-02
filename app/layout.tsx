@@ -5,7 +5,6 @@ import "./globals.css";
 import { getServerLocale } from "@/lib/server-i18n";
 import { LocaleProvider } from "@/lib/i18n-context";
 import { CspNonceProvider } from "@/lib/csp-nonce";
-import { isChristmasSeason } from "@/lib/christmas";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -38,14 +37,9 @@ export default async function RootLayout({
   // Set by proxy.ts for this request; hand-written inline scripts need it.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
 
-  // Decided on the server so the decorative CSS cannot disagree with the
-  // markup after hydration.
-  const christmas = isChristmasSeason();
-
   return (
     <html
       lang={locale}
-      data-season={christmas ? "christmas" : undefined}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">

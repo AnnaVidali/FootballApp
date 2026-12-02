@@ -2,8 +2,6 @@ import { getSessionContext } from "@/lib/session";
 import Link from "next/link";
 import type { Metadata } from "next";
 import DashboardEventList from "@/components/DashboardEventList";
-import { ChristmasSnow } from "@/components/SeasonalDecor";
-import { isChristmasSeason } from "@/lib/christmas";
 import { getServerT } from "@/lib/server-i18n";
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -98,27 +96,11 @@ export default async function DashboardPage() {
     (reservationsResult.data ?? []).map((r) => [r.event_id, Number(r.amount)])
   );
 
-  const seasonal = isChristmasSeason();
-
   return (
     <div>
-      <div
-        className={`relative mb-6 ${
-          seasonal
-            ? "min-h-20 overflow-hidden rounded-lg bg-gradient-to-b from-sky-50 to-transparent px-1"
-            : ""
-        }`}
-      >
-        {seasonal && <ChristmasSnow />}
-        <h1 className="relative text-2xl font-bold text-black">
-          {t("dashboard.welcome", { name: profile.name })}
-        </h1>
-        {seasonal && (
-          <p className="relative mt-1 text-sm font-medium text-[var(--primary-display)]">
-            <span aria-hidden="true">🎄</span> {t("season.greeting")}
-          </p>
-        )}
-      </div>
+      <h1 className="text-2xl font-bold text-black mb-6">
+        {t("dashboard.welcome", { name: profile.name })}
+      </h1>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <div className="rounded-lg bg-white p-6 shadow-sm">

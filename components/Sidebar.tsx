@@ -13,7 +13,6 @@ export default function Sidebar({
     role,
     isOwner,
     appVersion,
-    seasonal,
     onCloseAction,
 }: {
     teamLogo: string | null;
@@ -23,7 +22,6 @@ export default function Sidebar({
     role: string;
     isOwner: boolean;
     appVersion: string;
-    seasonal: boolean;
     onCloseAction: () => void;
 }) {
     const pathname = usePathname();
@@ -110,11 +108,6 @@ export default function Sidebar({
 
             <div className="border-t border-gray-200 p-4">
                 <p className="mb-1 text-sm text-gray-500 truncate">{userName}</p>
-                {seasonal && (
-                    <p className="mb-1 text-xs font-medium text-[var(--primary-display)]">
-                        <span aria-hidden="true">🎄</span> {t("season.greeting")}
-                    </p>
-                )}
                 <p className="text-xs text-gray-400">Squad HQ v{appVersion}</p>
             </div>
         </aside>
