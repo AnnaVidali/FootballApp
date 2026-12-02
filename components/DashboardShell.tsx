@@ -3,6 +3,7 @@
 import React from "react";
 import Sidebar from "@/components/Sidebar";
 import SignOutButton from "@/components/SignOutButton";
+import { ChristmasLights } from "@/components/SeasonalDecor";
 import { useLocaleContext } from "@/lib/i18n-context";
 
 export default function DashboardShell({
@@ -14,6 +15,7 @@ export default function DashboardShell({
     role,
     isOwner,
     appVersion,
+    seasonal,
 }: {
     children: React.ReactNode;
     teamLogo: string | null;
@@ -23,6 +25,7 @@ export default function DashboardShell({
     role: string;
     isOwner: boolean;
     appVersion: string;
+    seasonal: boolean;
 }) {
     const [isOpen, setIsOpen] = React.useState(false);
     const sidebarId = React.useId();
@@ -84,6 +87,11 @@ export default function DashboardShell({
                     isOpen ? "visible translate-x-0" : "invisible -translate-x-full"
                 } fixed inset-y-0 left-0 z-50 w-64 transform transition-transform duration-300 md:visible md:relative md:translate-x-0`}
             >
+                {seasonal && (
+                    <div className="shrink-0 bg-white px-3 pt-3">
+                        <ChristmasLights />
+                    </div>
+                )}
                 <Sidebar
                     teamLogo={teamLogo}
                     teamName={teamName}
@@ -92,6 +100,7 @@ export default function DashboardShell({
                     role={role}
                     isOwner={isOwner}
                     appVersion={appVersion}
+                    seasonal={seasonal}
                     onCloseAction={() => setIsOpen(false)}
                 />
                 <div className="border-t border-gray-200 p-4">
