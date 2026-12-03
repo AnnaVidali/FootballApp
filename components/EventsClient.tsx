@@ -9,6 +9,7 @@ import { fromDateTimeLocalValue } from "@/lib/utils";
 import { useNow } from "@/lib/use-now";
 import AlertModal from "@/components/AlertModal";
 import ConfirmModal from "@/components/ConfirmModal";
+import { Rudolf } from "@/components/SeasonalIcons";
 import EventCard, {
     type AvailabilityRow,
     type Event,
@@ -243,7 +244,10 @@ function EventsContent({
                 onCancel={() => { setConfirmOpen(false); setPendingDeleteEventId(null); }}
             />
             <div className="flex items-center justify-between mb-6">
-                <h1 className="text-2xl font-bold text-black">{t("events.title")}</h1>
+                <div className="flex items-center gap-2">
+                    <h1 className="text-2xl font-bold text-black">{t("events.title")}</h1>
+                    <Rudolf className="seasonal-show h-12 w-12 shrink-0" />
+                </div>
                 {isAdmin && (
                     <Link
                         href="/dashboard/events/new"

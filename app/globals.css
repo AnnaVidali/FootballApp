@@ -24,3 +24,264 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
+
+/* Seasonal theme, 1 December - 10 January. The flag is rendered on <html> by
+   the root layout, so everything here is CSS-only: no client JavaScript and no
+   layout shift once the page has painted. Team colours are deliberately left
+   alone; these are accents around them. */
+[data-season="christmas"] {
+  --season-red: #dc2626;
+  --season-green: #16a34a;
+  --season-gold: #f59e0b;
+}
+
+/* Garlands: a wire along the very top with bulbs hanging from individual
+   strings. The drop depths repeat in a swag pattern via :nth-child, so the
+   markup stays a plain list of spans. */
+.seasonal-garland {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 3.5rem;
+  padding: 0 0.5rem;
+  overflow: hidden;
+}
+
+.seasonal-garland::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #14532d 0 8px, #166534 8px 16px);
+  box-shadow: 0 1px 2px rgba(20, 83, 45, 0.35);
+}
+
+.seasonal-garland span {
+  position: relative;
+  flex: 0 0 auto;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-top: calc(var(--drop, 6px) + 3px);
+  border-radius: 9999px;
+  background: var(--season-red, #dc2626);
+  color: var(--season-red, #dc2626);
+  box-shadow: 0 0 6px 2px currentColor;
+  animation: season-twinkle 1.9s ease-in-out infinite alternate;
+}
+
+.seasonal-garland span::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 1px;
+  height: var(--drop, 6px);
+  background: #14532d;
+  transform: translateX(-50%);
+}
+
+.seasonal-garland span:nth-child(8n + 1) {
+  --drop: 4px;
+}
+
+.seasonal-garland span:nth-child(8n + 2) {
+  --drop: 12px;
+}
+
+.seasonal-garland span:nth-child(8n + 3) {
+  --drop: 20px;
+}
+
+.seasonal-garland span:nth-child(8n + 4) {
+  --drop: 26px;
+}
+
+.seasonal-garland span:nth-child(8n + 5) {
+  --drop: 26px;
+}
+
+.seasonal-garland span:nth-child(8n + 6) {
+  --drop: 20px;
+}
+
+.seasonal-garland span:nth-child(8n + 7) {
+  --drop: 12px;
+}
+
+.seasonal-garland span:nth-child(8n) {
+  --drop: 4px;
+}
+
+.seasonal-garland span:nth-child(3n + 2) {
+  background: var(--season-green, #16a34a);
+  color: var(--season-green, #16a34a);
+}
+
+.seasonal-garland span:nth-child(3n) {
+  background: var(--season-gold, #f59e0b);
+  color: var(--season-gold, #f59e0b);
+}
+
+.seasonal-garland span:nth-child(4n + 2) {
+  animation-delay: 0.35s;
+}
+
+.seasonal-garland span:nth-child(4n + 3) {
+  animation-delay: 0.7s;
+}
+
+.seasonal-garland span:nth-child(4n) {
+  animation-delay: 1.05s;
+}
+
+@keyframes season-twinkle {
+  from {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* On very short viewports the auth card fills the screen; hide the garland so
+   it cannot sit on top of the card's first field. */
+@media (max-height: 460px) {
+  .seasonal-garland--auth {
+    display: none;
+  }
+}
+
+/* Used by decorations inside client components, which cannot receive the
+   server's season flag directly. Outside the window the element takes no
+   space and is invisible to assistive technology as well. */
+.seasonal-show {
+  display: none;
+}
+
+[data-season="christmas"] .seasonal-show {
+  display: block;
+}
+
+/* Falling flakes. White with a soft blue glow keeps them visible against the
+   light auth and dashboard backgrounds. Positions and sizes come from inline
+   styles so any number of flakes can be spread without extra CSS rules. */
+.seasonal-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.seasonal-snow span {
+  position: absolute;
+  top: -0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.65);
+  background: #ffffff;
+  box-shadow: 0 0 5px 1px rgba(56, 189, 248, 0.55);
+  opacity: 0;
+  animation-name: season-fall-a;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.seasonal-snow span:nth-child(even) {
+  animation-name: season-fall-b;
+}
+
+.seasonal-snow--full span {
+  animation-name: season-fall-full-a;
+}
+
+.seasonal-snow--full span:nth-child(even) {
+  animation-name: season-fall-full-b;
+}
+
+@keyframes season-fall-a {
+  0% {
+    transform: translate3d(0, -0.75rem, 0);
+    opacity: 0;
+  }
+  10%,
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(20px, 5rem, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes season-fall-b {
+  0% {
+    transform: translate3d(0, -0.75rem, 0);
+    opacity: 0;
+  }
+  10%,
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-20px, 5rem, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes season-fall-full-a {
+  0% {
+    transform: translate3d(0, -0.75rem, 0);
+    opacity: 0;
+  }
+  10%,
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(26px, 100vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes season-fall-full-b {
+  0% {
+    transform: translate3d(0, -0.75rem, 0);
+    opacity: 0;
+  }
+  10%,
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-26px, 100vh, 0);
+    opacity: 0;
+  }
+}
+
+/* A red ribbon across the auth card and a soft glow on the active nav item. */
+[data-season="christmas"] .seasonal-card {
+  border-top: 4px solid var(--season-red, #dc2626);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--season-green, #16a34a) 30%, transparent),
+    0 18px 40px -24px color-mix(in srgb, var(--season-green, #16a34a) 60%, transparent);
+}
+
+[data-season="christmas"] nav a[aria-current="page"] {
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--season-red, #dc2626) 30%, transparent);
+}
+
+/* Respect the OS motion preference: keep the colours, drop the movement. */
+@media (prefers-reduced-motion: reduce) {
+  [data-season="christmas"] .seasonal-garland span,
+  [data-season="christmas"] .seasonal-snow span {
+    animation: none;
+  }
+
+  [data-season="christmas"] .seasonal-snow span {
+    opacity: 0;
+  }
+}

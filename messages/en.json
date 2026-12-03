@@ -37,6 +37,9 @@
     "settings": "Settings",
     "account": "Account"
   },
+  "season": {
+    "greeting": "Merry Christmas"
+  },
   "gallery": {
     "title": "Gallery",
     "subtitle": "Photos and highlights from matches and trainings.",

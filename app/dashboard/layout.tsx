@@ -4,6 +4,7 @@ import DashboardShell from "@/components/DashboardShell";
 import { getSessionContext } from "@/lib/session";
 import { getServerT } from "@/lib/server-i18n";
 import { themeVars } from "@/lib/theme";
+import { isChristmasSeason } from "@/lib/christmas";
 import pkg from "../../package.json";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -43,6 +44,7 @@ export default async function DashboardLayout({
         role={profile?.role ?? "player"}
         isOwner={team?.owner_id === user.id}
         appVersion={pkg.version}
+        seasonal={isChristmasSeason()}
       >
         {children}
       </DashboardShell>

@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useLocaleContext } from "@/lib/i18n-context";
 import AlertModal from "@/components/AlertModal";
 import ConfirmModal from "@/components/ConfirmModal";
+import { SantaHat } from "@/components/SeasonalIcons";
 
 const supabase = createClient();
 
@@ -317,7 +318,10 @@ export default function RosterClient({
                                 <div className="flex items-center justify-between">
                                     <div>
                                         <p className="font-medium text-black">
-                                            {member.name}
+                                            <span className="relative inline-block">
+                                                <SantaHat className="seasonal-show absolute -left-2.5 -top-3 h-4 w-6 -rotate-12" />
+                                                {member.name}
+                                            </span>
                                             {member.shirt_number !== null && member.shirt_number !== undefined && (
                                                 <span className="ml-2 text-sm text-gray-500">#{member.shirt_number}</span>
                                             )}

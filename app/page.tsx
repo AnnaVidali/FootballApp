@@ -2,6 +2,8 @@ import { createClient } from "@/lib/supabase/server";
 import Image from "next/image";
 import Link from "next/link";
 import { getServerT } from "@/lib/server-i18n";
+import { ChristmasSnow } from "@/components/SeasonalDecor";
+import { isChristmasSeason } from "@/lib/christmas";
 
 export default async function Home() {
   const supabase = await createClient();
@@ -10,10 +12,12 @@ export default async function Home() {
   } = await supabase.auth.getUser();
 
   const t = await getServerT();
+  const seasonal = isChristmasSeason();
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center bg-gray-50 px-4">
-      <div className="text-center">
+    <div className="relative flex flex-1 flex-col items-center justify-center bg-gray-50 px-4">
+      {seasonal && <ChristmasSnow full className="z-0" />}
+      <div className="relative z-10 text-center">
         <Image
           src="/soccerballimage.png"
           alt="Squad HQ"
